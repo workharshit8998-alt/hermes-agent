@@ -589,5 +589,11 @@ VOLUME [ "/opt/data" ]
 # supervised PID-1 path and the non-PID-1 fallback path. Without the
 # wrapper-as-ENTRYPOINT, leading-dash args like `--version` would be
 # intercepted by /init's POSIX shell.
+# Hostless writable runtime directory workaround
+RUN rm -rf /run && \
+    mkdir -p /tmp/hermes-run && \
+    chmod 0755 /tmp/hermes-run && \
+    ln -s /tmp/hermes-run /run
+
 ENTRYPOINT [ "/opt/hermes/docker/entrypoint-dispatch.sh" ]
 CMD [ ]
